@@ -1,0 +1,25 @@
+
+services:
+  api:
+    build:
+      context: .
+      target: api
+    image: aegean-dt-api:latest
+    container_name: aegean-dt-api
+    volumes:
+      - ./data/fleet_sensor.json:/app/data/fleet_sensor.json    
+      - ./data/out:/app/data/out    
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  cli:
+    build:
+      context: .
+      target: cli
+    image: aegean-dt-cli:latest
+    container_name: aegean-dt
+    volumes:
+      - ./data:/app/data
+    profiles:
+      - jobs
