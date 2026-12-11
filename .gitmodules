@@ -1,0 +1,6 @@
+[submodule "UniMaaSDT"]
+	path = UniMaaSDT
+	url = https://github.com/UniMaaS-project-eu/UniMaaSDT
+[submodule "dtmodel"]
+	path = dtmodel
+	url = https://github.com/UniMaaS-project-eu/WP5-QUB-Aegean
