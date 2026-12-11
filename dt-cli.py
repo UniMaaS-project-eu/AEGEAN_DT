@@ -7,7 +7,7 @@ subparsers = parser.add_subparsers(dest='process',help='DT execution process')
 parser.add_argument('-s','--schedule',help='Fleet level schedule file (json)',required=True)
 validate = subparsers.add_parser("validate")
 simulate = subparsers.add_parser("simulate")
-validate.add_argument('--sensor',help="sensor file name (json)",default="fleet_sensor.json")
+validate.add_argument('--sensor',help="sensor file name (json)",default="data/fleet_sensor.json")
 validate.add_argument('-c','--constraints',help="constraints file (json)",required=True)
 
 simulate.add_argument('-d','--data', help='Initial data file (json)',required=True)
@@ -23,7 +23,8 @@ if args.process == "simulate":
     data = json.load(open(args.data,'r'))
     schd = json.load(open(args.schedule,'r'))
     res = dt.simulate(schd,data)
-    print(res)
+    print(res["result"])
+    exit(res["status"])
 if args.process == "validate":
     const = json.load(open(args.constraints,'r'))
     schd = json.load(open(args.schedule,'r'))

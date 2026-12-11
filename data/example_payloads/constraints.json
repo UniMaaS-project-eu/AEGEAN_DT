@@ -1,0 +1,30 @@
+{
+    "blackout-days": [
+        110,
+        118,
+        127,
+        146,
+        205,
+        215,
+        245,
+        262,
+        279,
+        325
+    ],
+    "max_projects": 2,
+    "hangar_capacity": 3,
+    "sim_days": 365,
+    "threshold": 0.5,
+    "blackout-durations": [
+        0,
+        2,
+        3,
+        3,
+        4,
+        1,
+        1,
+        0,
+        1,
+        1
+    ]
+}
