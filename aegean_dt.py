@@ -1,8 +1,10 @@
 from UniMaaSDT.base_components import DigitalTwin,Model 
 from json import dump
+from os import makedirs
 import subprocess
 class FLP_Verification_Model(Model): 
     def validate(self,schedule,data):
+        makedirs("data/out", exist_ok=True)
         dump(schedule,open("data/out/flp_schedule.json",'w'))
         dump(data,open("data/out/data.json",'w'))
         res = subprocess.run(["python","dtmodel/ntua_adapter.py","-s","data/out/flp_schedule.json","-d","data/out/data.json","-o","data/out/aegean_dt_out","--tapn","--verify"],capture_output=True,text=True) 
